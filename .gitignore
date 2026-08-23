@@ -1,3 +1,12 @@
 node_modules
 .next
 .vercel
+.DS_Store
+
+# bot-watch crawl + analysis artifacts (lib/bots.json is committed)
+scripts/all_handles.jsonl
+scripts/all_vouches.jsonl
+scripts/targets_meta.jsonl
+scripts/vouch_done.txt
+scripts/bots_full.json
+scripts/report/

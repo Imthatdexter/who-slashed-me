@@ -7,6 +7,24 @@ A leaderboard for the *slash* side of the Commons "Vouch" game (Genesis Season):
 - **Most Slashed** — top 100 accounts by slashes taken, with rep-burned and leaderboard rank.
 - **Slashers** — who threw slashes: who emptied their clip (maxed at the season cap) and who dealt the most damage.
 - **Look up any account** — live, on-demand.
+- **Bot Watch** — vouch-anomaly scores for the reward zone: which accounts' vouches look farmed
+  (timing bursts, game-era account swarms, shared templates, co-vouch rings) and which voucher
+  accounts look like farm members. Anomaly indicators with visible evidence — not proof. See
+  [/method](https://who-slashed-me.vercel.app/method) for the exact rubric.
+
+## Bot Watch pipeline
+
+```bash
+cd scripts
+python3 fetch_handles.py        # leaderboard -> all_handles.jsonl
+python3 sweep_vouches.py 2500   # top-2500 ledgers, ALL entry kinds -> all_vouches.jsonl (+ targets_meta.jsonl)
+python3 detect_bots.py          # signals + scores -> bots_full.json + report/bots.html|.csv (dry run)
+# ... review scripts/report/bots.html, then set meta.reviewed=true in bots_full.json ...
+python3 build_bots.py           # publication bars -> ../lib/bots.json
+```
+
+`detect_bots.py --null-test` validates the burst signal against time-shuffled timestamps.
+`build_bots.py` refuses to publish unreviewed data (`--force` overrides for local dev).
 
 ## How the data works (the who-vouched-me method)
 
